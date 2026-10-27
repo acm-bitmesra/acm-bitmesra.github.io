@@ -285,6 +285,32 @@ export default async function EventDetailPage({
                 <WorkshopScheduleSection sessions={event.workshopSchedule} />
               )}
 
+              {event.slug === "cybersecurity-workshop-2026" && (
+                <div className="rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-sm">
+                  <div className="space-y-1">
+                    <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-cyan-400">
+                      <ShieldAlert className="h-4 w-4" />
+                      <span>Interactive Assessment</span>
+                    </div>
+                    <h3 className="text-base font-semibold text-foreground">
+                      Cybersecurity Common Sense Quiz
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground max-w-xl">
+                      Test your cyber safety instincts with our 10-question interactive challenge. Learn to spot phishing, protect credentials, and assess situational risk.
+                    </p>
+                  </div>
+                  <div className="shrink-0">
+                    <Link
+                      href="/cybersecurity-workshop-quiz"
+                      className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-cyan-950 font-bold px-4 py-2.5 text-xs sm:text-sm shadow transition-colors"
+                    >
+                      <span>Take the Quiz</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+              )}
+
               {event.timelineItems && event.timelineItems.length > 0 && (
                 <Section title="Timeline & milestones" icon={<Clock className="h-5 w-5" />}>
                   <ol className="border-y border-border">
