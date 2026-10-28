@@ -299,7 +299,7 @@ export const events: Event[] = [
       {
         question: "How do I register for the ACM BIT Mesra Hacktoberfest challenge?",
         answer:
-          "Registrations are officially OPEN! Sign in with your university account, connect your GitHub profile, and click 'Register for Hacktoberfest 2026' to start tracking your open-source contributions and compete on the live rankings leaderboard.",
+          "Registrations are officially OPEN! Sign in with your Google account, connect your GitHub profile, and click 'Register for Hacktoberfest 2026' to start tracking your open-source contributions and compete on the live rankings leaderboard.",
       },
       {
         question: "What are the prizes?",
@@ -444,7 +444,7 @@ export const events: Event[] = [
     registrationOpen: true,
     registrationStatusText: "Registrations Open",
     registrationHelperText:
-      "Registrations are officially open to all BIT Mesra students! Sign in with your university account to secure your lab seat.",
+      "Registrations are officially open to all students! Sign in with your Google account to secure your seat.",
     registrationUrl: "/events/cybersecurity-workshop-2026",
     maxParticipants: 80,
     tags: [
@@ -559,7 +559,7 @@ export const events: Event[] = [
       {
         question: "Who is eligible to participate?",
         answer:
-          "All undergraduate, postgraduate, and research scholars from BIT Mesra with an active university account are eligible to attend.",
+          "All undergraduate, postgraduate, and research scholars from BIT Mesra along with invited community participants are eligible to attend.",
       },
       {
         question: "Do I need prior hacking or CTF experience?",

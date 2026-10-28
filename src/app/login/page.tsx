@@ -145,7 +145,7 @@ function LoginContent() {
               <li className="flex items-start gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 shrink-0 mt-0.5" />
                 <span>
-                  <strong>BIT Mesra Students:</strong> Use your <code className="text-foreground">@bitmesra.ac.in</code> Google account for instant verification.
+                  <strong>Students & Participants:</strong> Sign in with your Google account for instant verification and developer dashboard access.
                 </span>
               </li>
               <li className="flex items-start gap-1.5">

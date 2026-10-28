@@ -240,14 +240,14 @@ export function SubmitPrDialog({
                   Sign in required to submit PRs
                 </h3>
                 <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                  Please sign in with your university account (@bitmesra.ac.in) to submit and track your contributions.
+                  Please sign in with your account to submit and track your contributions.
                 </p>
                 <div className="pt-2">
                   <Link
                     href={`/login?callbackUrl=/events/${eventSlug}`}
                     className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                   >
-                    <span>Sign In with University Account</span>
+                    <span>Sign In to Submit</span>
                     <span aria-hidden="true">→</span>
                   </Link>
                 </div>

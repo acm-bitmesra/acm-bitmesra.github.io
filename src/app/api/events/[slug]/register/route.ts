@@ -15,7 +15,7 @@ export async function POST(
   const session = await getAuthSession();
 
   if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized. Please sign in with your university account." }, { status: 401 });
+    return NextResponse.json({ error: "Unauthorized. Please sign in to register." }, { status: 401 });
   }
 
   try {

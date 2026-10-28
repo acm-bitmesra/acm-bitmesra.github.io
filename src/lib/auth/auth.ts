@@ -3,8 +3,6 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db } from "@/db";
 import { env } from "@/config/env";
 import * as schema from "@/db/schema";
-import { isAdminEmailAllowed } from "./config";
-import { isBitMesraStudentEmail } from "./domain-eligibility";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -32,12 +30,9 @@ export const auth = betterAuth({
 
   user: {
     /**
-     * Enforce Identity Eligibility:
-     * 1. Exact-match Bootstrap Administrator Allowlist (ADMIN_EMAIL_ALLOWLIST)
-     * 2. Active Chapter Members provisioned in chapter_members
-     * 3. Verified University Identity: Any student with normalized email ending in @bitmesra.ac.in
-     *
-     * Non-qualifying accounts are strictly rejected server-side.
+     * Validate User Info on OAuth sign-in:
+     * Requires a valid email address from OAuth provider.
+     * Open to all students, chapter members, and community participants.
      */
     validateUserInfo: async ({ user, source }) => {
       if (source.oauth?.providerId !== "google") {
@@ -54,35 +49,8 @@ export const auth = betterAuth({
         };
       }
 
-      // 1. Initial bootstrap check: Is email in the predefined allowlist?
-      if (isAdminEmailAllowed(email)) {
-        return;
-      }
-
-      // 2. Active chapter member check: Is user an active registered member in the roster?
-      try {
-        const existingMember = await db.query.chapterMembers.findFirst({
-          where: (members, { eq }) => eq(members.email, email),
-        });
-
-        if (existingMember && existingMember.isActive && existingMember.status === "ACTIVE") {
-          return;
-        }
-      } catch (err) {
-        console.error("Error verifying chapter membership in validateUserInfo:", err);
-      }
-
-      // 3. University Student Domain Eligibility (Section 2 & 4.1):
-      // Every verified student with exact @bitmesra.ac.in domain is eligible to create an account
-      if (isBitMesraStudentEmail(email)) {
-        return;
-      }
-
-      return {
-        error: "email_not_allowed",
-        errorDescription:
-          "Access restricted. Only verified Birla Institute of Technology, Mesra (@bitmesra.ac.in) accounts and authorized chapter members are eligible.",
-      };
+      // Email restriction removed: All verified Google accounts are eligible to participate
+      return;
     },
   },
 
