@@ -17,29 +17,13 @@ import {
   AlertCircle,
   Clock,
   Users,
+  Pencil,
 } from "lucide-react";
 import { formatDate } from "@/lib/date";
 import { AdminRegistrationsModal } from "./event-registrations-modal";
+import { EventEditModal, type EventItem } from "./event-edit-modal";
 
-interface EventItem {
-  id: string;
-  slug: string;
-  title: string;
-  tagline?: string | null;
-  description: string;
-  category: "HACKATHON" | "CONTEST" | "WORKSHOP" | "TECH_TALK" | "FLAGSHIP";
-  status: "UPCOMING" | "ONGOING" | "PAST" | "ARCHIVED";
-  startDate: Date;
-  endDate?: Date | null;
-  location: string;
-  isOnline: boolean;
-  registrationUrl?: string | null;
-  bannerUrl?: string | null;
-  featured: boolean;
-  prizes?: string | null;
-  tags: string[];
-  registrationCount?: number;
-}
+export type { EventItem };
 
 interface EventsManagerProps {
   initialEvents: EventItem[];
@@ -51,6 +35,8 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
   const [showAddForm, setShowAddForm] = React.useState(false);
   const [selectedEventForRegistrations, setSelectedEventForRegistrations] =
     React.useState<EventItem | null>(null);
+  const [selectedEventForEdit, setSelectedEventForEdit] =
+    React.useState<EventItem | null>(null);
 
   // Form State
   const [title, setTitle] = React.useState("");
@@ -61,6 +47,7 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
   const [location, setLocation] = React.useState("BIT Mesra Campus, Ranchi");
   const [description, setDescription] = React.useState("");
   const [registrationUrl, setRegistrationUrl] = React.useState("");
+  const [maxParticipants, setMaxParticipants] = React.useState("");
   const [prizes, setPrizes] = React.useState("");
   const [featured, setFeatured] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
@@ -108,6 +95,10 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
         description,
         registrationUrl: registrationUrl || undefined,
         prizes: prizes || undefined,
+        maxParticipants:
+          maxParticipants.trim() && !isNaN(Number(maxParticipants)) && Number(maxParticipants) > 0
+            ? Number(maxParticipants)
+            : null,
         featured,
         isOnline: location.toLowerCase().includes("online"),
       });
@@ -117,6 +108,7 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
       setSlug("");
       setDescription("");
       setRegistrationUrl("");
+      setMaxParticipants("");
       setPrizes("");
       setShowAddForm(false);
       router.refresh();
@@ -306,6 +298,18 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
                 className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-red-500 font-sans"
               />
             </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono text-zinc-300">Max Capacity (optional)</label>
+              <input
+                type="number"
+                min={1}
+                value={maxParticipants}
+                onChange={(e) => setMaxParticipants(e.target.value)}
+                placeholder="Leave blank for unlimited"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-red-500 font-mono"
+              />
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -387,6 +391,15 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
                         FEATURED
                       </span>
                     )}
+                    {event.maxParticipants ? (
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
+                        Cap: {event.maxParticipants}
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/40 border border-emerald-800/60 text-emerald-400">
+                        Unlimited
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="text-base font-semibold text-white">
@@ -416,6 +429,15 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
                   >
                     <Users className="h-3.5 w-3.5 text-[#E31B23]" />
                     <span>Registrations ({event.registrationCount ?? 0})</span>
+                  </button>
+
+                  <button
+                    onClick={() => setSelectedEventForEdit(event)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700/80 hover:border-zinc-500 hover:bg-zinc-800 text-xs font-mono text-zinc-200 transition-colors cursor-pointer"
+                    title="Edit all event details"
+                  >
+                    <Pencil className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>Edit</span>
                   </button>
 
                   <button
@@ -460,6 +482,23 @@ export function EventsManager({ initialEvents }: EventsManagerProps) {
           eventSlug={selectedEventForRegistrations.slug}
           onClose={() => setSelectedEventForRegistrations(null)}
           onStatusUpdated={() => router.refresh()}
+        />
+      )}
+
+      {/* Event Edit Modal */}
+      {selectedEventForEdit && (
+        <EventEditModal
+          event={selectedEventForEdit}
+          onClose={() => setSelectedEventForEdit(null)}
+          onSaved={() => {
+            const updatedTitle = selectedEventForEdit.title;
+            setSelectedEventForEdit(null);
+            setStatusMessage({
+              type: "success",
+              text: `Event "${updatedTitle}" updated successfully.`,
+            });
+            router.refresh();
+          }}
         />
       )}
     </div>

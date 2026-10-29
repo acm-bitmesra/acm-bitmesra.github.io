@@ -21,12 +21,13 @@ export async function createChapterEventAction(input: {
   registrationUrl?: string;
   bannerUrl?: string;
   featured?: boolean;
+  maxParticipants?: number | null;
   prizes?: string;
   tags?: string[];
 }) {
   const context = await requirePermission(PERMISSIONS.EVENTS_CREATE);
 
-  const cleanSlug = input.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const cleanSlug = input.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   const existing = await db.query.chapterEvents.findFirst({
     where: eq(chapterEvents.slug, cleanSlug),
@@ -55,6 +56,10 @@ export async function createChapterEventAction(input: {
       registrationUrl: input.registrationUrl?.trim() || null,
       bannerUrl: input.bannerUrl?.trim() || null,
       featured: Boolean(input.featured),
+      maxParticipants:
+        input.maxParticipants !== undefined && input.maxParticipants !== null && input.maxParticipants > 0
+          ? Math.floor(input.maxParticipants)
+          : null,
       prizes: input.prizes?.trim() || null,
       tags: input.tags || [],
       createdBy: context.member.id,
@@ -71,6 +76,7 @@ export async function createChapterEventAction(input: {
   });
 
   revalidatePath("/events");
+  revalidatePath(`/events/${newEvent.slug}`);
   revalidatePath("/admin/events");
   revalidatePath("/admin");
 
@@ -81,29 +87,55 @@ export async function updateChapterEventAction(
   eventId: string,
   input: Partial<{
     title: string;
-    tagline: string;
+    slug: string;
+    tagline: string | null;
     description: string;
     category: "HACKATHON" | "CONTEST" | "WORKSHOP" | "TECH_TALK" | "FLAGSHIP";
     status: "UPCOMING" | "ONGOING" | "PAST" | "ARCHIVED";
     startDate: string;
-    endDate: string;
+    endDate: string | null;
     location: string;
     isOnline: boolean;
-    registrationUrl: string;
-    bannerUrl: string;
+    registrationUrl: string | null;
+    bannerUrl: string | null;
     featured: boolean;
-    prizes: string;
+    maxParticipants: number | null;
+    prizes: string | null;
     tags: string[];
   }>
 ) {
   const context = await requirePermission(PERMISSIONS.EVENTS_EDIT);
 
+  const existingEvent = await db.query.chapterEvents.findFirst({
+    where: eq(chapterEvents.id, eventId),
+  });
+
+  if (!existingEvent) {
+    throw new Error("Event not found.");
+  }
+
   const updates: Partial<typeof chapterEvents.$inferInsert> = {
     updatedAt: new Date(),
   };
 
+  if (input.slug !== undefined) {
+    const cleanSlug = input.slug.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    if (!cleanSlug) {
+      throw new Error("Slug cannot be empty.");
+    }
+    if (cleanSlug !== existingEvent.slug) {
+      const existingWithSlug = await db.query.chapterEvents.findFirst({
+        where: eq(chapterEvents.slug, cleanSlug),
+      });
+      if (existingWithSlug && existingWithSlug.id !== eventId) {
+        throw new Error(`Another event with slug "${cleanSlug}" already exists.`);
+      }
+      updates.slug = cleanSlug;
+    }
+  }
+
   if (input.title !== undefined) updates.title = input.title.trim();
-  if (input.tagline !== undefined) updates.tagline = input.tagline.trim();
+  if (input.tagline !== undefined) updates.tagline = input.tagline ? input.tagline.trim() : null;
   if (input.description !== undefined) updates.description = input.description.trim();
   if (input.category !== undefined) updates.category = input.category;
   if (input.status !== undefined) updates.status = input.status;
@@ -111,10 +143,16 @@ export async function updateChapterEventAction(
   if (input.endDate !== undefined) updates.endDate = input.endDate ? new Date(input.endDate) : null;
   if (input.location !== undefined) updates.location = input.location.trim();
   if (input.isOnline !== undefined) updates.isOnline = input.isOnline;
-  if (input.registrationUrl !== undefined) updates.registrationUrl = input.registrationUrl.trim() || null;
-  if (input.bannerUrl !== undefined) updates.bannerUrl = input.bannerUrl.trim() || null;
+  if (input.registrationUrl !== undefined) updates.registrationUrl = input.registrationUrl ? input.registrationUrl.trim() : null;
+  if (input.bannerUrl !== undefined) updates.bannerUrl = input.bannerUrl ? input.bannerUrl.trim() : null;
   if (input.featured !== undefined) updates.featured = input.featured;
-  if (input.prizes !== undefined) updates.prizes = input.prizes.trim() || null;
+  if (input.maxParticipants !== undefined) {
+    updates.maxParticipants =
+      input.maxParticipants !== null && input.maxParticipants > 0
+        ? Math.floor(input.maxParticipants)
+        : null;
+  }
+  if (input.prizes !== undefined) updates.prizes = input.prizes ? input.prizes.trim() : null;
   if (input.tags !== undefined) updates.tags = input.tags;
 
   await db.update(chapterEvents).set(updates).where(eq(chapterEvents.id, eventId));
@@ -129,6 +167,10 @@ export async function updateChapterEventAction(
   });
 
   revalidatePath("/events");
+  revalidatePath(`/events/${existingEvent.slug}`);
+  if (updates.slug && updates.slug !== existingEvent.slug) {
+    revalidatePath(`/events/${updates.slug}`);
+  }
   revalidatePath("/admin/events");
   revalidatePath("/admin");
 

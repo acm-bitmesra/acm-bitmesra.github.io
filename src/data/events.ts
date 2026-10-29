@@ -444,9 +444,8 @@ export const events: Event[] = [
     registrationOpen: true,
     registrationStatusText: "Registrations Open",
     registrationHelperText:
-      "Registrations are officially open to all students! Sign in with your Google account to secure your seat.",
+      "Registrations are officially open to all students! Sign in with your Google account to secure your spot.",
     registrationUrl: "/events/cybersecurity-workshop-2026",
-    maxParticipants: 80,
     tags: [
       "Cybersecurity",
       "Ethical Hacking",

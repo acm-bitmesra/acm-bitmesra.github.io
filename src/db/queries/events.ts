@@ -56,6 +56,15 @@ export async function getAllChapterEvents() {
       });
     }
 
+    const cyberSec = allEvents.find((e) => e.slug === "cybersecurity-workshop-2026");
+    if (cyberSec && cyberSec.maxParticipants === 80) {
+      await db
+        .update(chapterEvents)
+        .set({ maxParticipants: null, updatedAt: new Date() })
+        .where(eq(chapterEvents.id, cyberSec.id));
+      cyberSec.maxParticipants = null;
+    }
+
     // Query registration counts for each event
     const regCounts = await db
       .select({
@@ -103,49 +112,16 @@ export async function getChapterEventBySlug(slug: string) {
     });
 
     if (existing) {
-      // Sync static definition if status, title, dates or limits were updated
-      const expectedStatus = staticEvent
-        ? staticEvent.status === "upcoming"
-          ? "UPCOMING"
-          : staticEvent.status === "live"
-          ? "ONGOING"
-          : "PAST"
-        : null;
-
-      if (
-        staticEvent &&
-        expectedStatus &&
-        (existing.status !== expectedStatus ||
-          existing.title !== staticEvent.title ||
-          existing.location !== (staticEvent.location || "Online & BIT Mesra Campus, Ranchi") ||
-          existing.startDate.toISOString().slice(0, 10) !== staticEvent.date ||
-          existing.maxParticipants !== (staticEvent.maxParticipants || null))
-      ) {
+      // Remove any leftover legacy limit for cybersecurity workshop so registrations are completely unlimited
+      if (existing.slug === "cybersecurity-workshop-2026" && existing.maxParticipants !== null) {
         await db
           .update(chapterEvents)
           .set({
-            title: staticEvent.title,
-            description: staticEvent.description,
-            category:
-              staticEvent.category === "Workshop"
-                ? "WORKSHOP"
-                : staticEvent.category === "Hackathon"
-                ? "HACKATHON"
-                : staticEvent.category === "Coding Contest"
-                ? "CONTEST"
-                : "FLAGSHIP",
-            status: expectedStatus,
-            startDate: new Date(staticEvent.date),
-            endDate: staticEvent.endDate ? new Date(staticEvent.endDate) : null,
-            location: staticEvent.location || "Online & BIT Mesra Campus, Ranchi",
-            maxParticipants: staticEvent.maxParticipants || null,
+            maxParticipants: null,
             updatedAt: new Date(),
           })
           .where(eq(chapterEvents.id, existing.id));
-
-        return await db.query.chapterEvents.findFirst({
-          where: eq(chapterEvents.slug, slug),
-        });
+        existing.maxParticipants = null;
       }
 
       return existing;

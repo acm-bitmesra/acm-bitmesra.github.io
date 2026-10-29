@@ -14,6 +14,9 @@ import { RecommendedReposSection } from "@/components/events/recommended-repos-s
 import { EventRegistrationButton } from "@/components/events/event-registration-button";
 import { WorkshopScheduleSection } from "@/components/events/workshop-schedule-section";
 import { SubmitPrDialog } from "@/components/events/submit-pr-dialog";
+import type { Event, EventStatus } from "@/types";
+
+import { getChapterEventBySlug } from "@/db/queries/events";
 
 interface EventDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -27,37 +30,42 @@ export async function generateMetadata({
   params,
 }: EventDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const event = events.find((item) => item.slug === slug);
+  const staticEvent = events.find((item) => item.slug === slug);
+  const dbEvent = await getChapterEventBySlug(slug);
 
-  if (!event) {
+  if (!staticEvent && !dbEvent) {
     return { title: "Event Not Found" };
   }
 
-  const pageUrl = `${siteConfig.url}/events/${event.slug}`;
+  const title = dbEvent?.title || staticEvent?.title || "Event";
+  const shortDescription =
+    dbEvent?.tagline || staticEvent?.shortDescription || dbEvent?.description?.slice(0, 160) || "";
+  const pageUrl = `${siteConfig.url}/events/${slug}`;
+  const banner = dbEvent?.bannerUrl || staticEvent?.coverImage;
   const ogImageUrl =
-    event.slug === "hacktoberfest-2026"
+    slug === "hacktoberfest-2026"
       ? `${siteConfig.url}/images/events/hacktoberfest-2026-og.png`
-      : event.coverImage?.startsWith("http")
-      ? event.coverImage
-      : event.coverImage
-      ? `${siteConfig.url}${event.coverImage}`
+      : banner?.startsWith("http")
+      ? banner
+      : banner
+      ? `${siteConfig.url}${banner}`
       : `${siteConfig.url}/og.png`;
 
   return {
-    title: `${event.title} | ${event.category}`,
-    description: event.shortDescription,
+    title: `${title} | ${dbEvent?.category || staticEvent?.category || "Event"}`,
+    description: shortDescription,
     alternates: { canonical: pageUrl },
     openGraph: {
-      title: `${event.title} | ACM BIT Mesra`,
-      description: event.shortDescription,
+      title: `${title} | ACM BIT Mesra`,
+      description: shortDescription,
       url: pageUrl,
       type: "article",
-      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: `${event.title} - ACM BIT Mesra` }],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: `${title} - ACM BIT Mesra` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${event.title} | ACM BIT Mesra`,
-      description: event.shortDescription,
+      title: `${title} | ACM BIT Mesra`,
+      description: shortDescription,
       images: [ogImageUrl],
     },
   };
@@ -87,11 +95,68 @@ export default async function EventDetailPage({
   params,
 }: EventDetailPageProps) {
   const { slug } = await params;
-  const event = events.find((item) => item.slug === slug);
+  const staticEvent = events.find((item) => item.slug === slug);
+  const dbEvent = await getChapterEventBySlug(slug);
 
-  if (!event) {
+  if (!staticEvent && !dbEvent) {
     notFound();
   }
+
+  const resolvedStatus: EventStatus = dbEvent
+    ? dbEvent.status === "UPCOMING"
+      ? "upcoming"
+      : dbEvent.status === "ONGOING"
+      ? "live"
+      : dbEvent.status === "ARCHIVED"
+      ? "archived"
+      : "completed"
+    : staticEvent?.status || "upcoming";
+
+  const event: Event = {
+    ...(staticEvent || {
+      slug: dbEvent!.slug,
+      title: dbEvent!.title,
+      shortDescription: dbEvent!.tagline || dbEvent!.description.slice(0, 160),
+      description: dbEvent!.description,
+      category: dbEvent!.category,
+      status: resolvedStatus,
+      date: dbEvent!.startDate.toISOString().slice(0, 10),
+      endDate: dbEvent!.endDate ? dbEvent!.endDate.toISOString().slice(0, 10) : undefined,
+      location: dbEvent!.location,
+      organizers: ["ACM Student Chapter, BIT Mesra"],
+      isFeatured: dbEvent!.featured,
+      registrationOpen: dbEvent!.status === "UPCOMING" || dbEvent!.status === "ONGOING",
+      registrationUrl: dbEvent!.registrationUrl || `/events/${dbEvent!.slug}`,
+      maxParticipants: dbEvent!.maxParticipants || undefined,
+      tags: dbEvent!.tags || [],
+    }),
+    ...(dbEvent
+      ? {
+          title: dbEvent.title,
+          description: dbEvent.description,
+          tagline: dbEvent.tagline || staticEvent?.tagline,
+          category:
+            dbEvent.category === "WORKSHOP"
+              ? "Workshop"
+              : dbEvent.category === "HACKATHON"
+              ? "Hackathon"
+              : dbEvent.category === "CONTEST"
+              ? "Coding Contest"
+              : dbEvent.category === "TECH_TALK"
+              ? "Talk"
+              : "Flagship",
+          status: resolvedStatus,
+          location: dbEvent.location,
+          date: dbEvent.startDate.toISOString().slice(0, 10),
+          endDate: dbEvent.endDate ? dbEvent.endDate.toISOString().slice(0, 10) : staticEvent?.endDate,
+          isFeatured: dbEvent.featured,
+          maxParticipants: dbEvent.maxParticipants || undefined,
+          registrationUrl: dbEvent.registrationUrl || staticEvent?.registrationUrl || `/events/${dbEvent.slug}`,
+          registrationOpen: dbEvent.status === "UPCOMING" || dbEvent.status === "ONGOING",
+          tags: dbEvent.tags && dbEvent.tags.length > 0 ? dbEvent.tags : staticEvent?.tags,
+        }
+      : {}),
+  };
 
   const pageUrl = `${siteConfig.url}/events/${event.slug}`;
   const isLive = event.status === "live";
@@ -479,7 +544,7 @@ function EventFacts({
   isLive,
   isCompleted,
 }: {
-  event: (typeof events)[number];
+  event: Event;
   isRegistrationClosed: boolean;
   isLive: boolean;
   isCompleted: boolean;
