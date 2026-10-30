@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: ProfilePageProps): Promise<Me
     openGraph: {
       title,
       description,
-      url: `https://acmbitm.vercel.app/u/${profile.slug}`,
+      url: `https://acm.bitmesra.ac.in/u/${profile.slug}`,
       siteName: "ACM BIT Mesra",
       images: profile.user.image ? [{ url: profile.user.image }] : undefined,
     },

@@ -27,6 +27,8 @@ export const auth = betterAuth({
   // Explicitly trust only canonical application origins
   trustedOrigins: [
     "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://acm.bitmesra.ac.in",
     "https://acmbitm.vercel.app",
   ],
 
