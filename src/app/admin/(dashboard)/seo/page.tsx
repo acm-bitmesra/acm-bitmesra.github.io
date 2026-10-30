@@ -12,7 +12,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminSeoPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -119,9 +120,6 @@ export default async function AdminSeoPage() {
                 src="/images/branding/og-image.png"
                 alt="OpenGraph Preview"
                 className="w-full h-full object-cover"
-                onError={(e) => {
-                  (e.currentTarget as HTMLElement).style.display = "none";
-                }}
               />
               <div className="absolute inset-0 flex flex-col justify-end p-5 bg-gradient-to-t from-black/90 via-black/40 to-transparent">
                 <div className="text-xs font-bold text-red-500 uppercase tracking-wider">

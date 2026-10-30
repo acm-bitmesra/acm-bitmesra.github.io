@@ -17,7 +17,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminHomepageManagerPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const [events, announcements] = await Promise.all([
     getAllChapterEvents(),

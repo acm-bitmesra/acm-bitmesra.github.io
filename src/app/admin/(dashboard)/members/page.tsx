@@ -8,7 +8,8 @@ import { Shield } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function MembersAdminPage() {
-  const context = (await getAuthorizedMember())!;
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const canManage = context.permissions.includes(PERMISSIONS.ADMIN_MANAGE_MEMBERS);
 

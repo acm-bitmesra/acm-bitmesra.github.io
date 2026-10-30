@@ -11,6 +11,7 @@ import { getActiveChapterAnnouncements } from "@/db/queries/announcements";
 import { getSystemHealthReport } from "@/db/queries/system";
 import { formatDate } from "@/lib/date";
 import { PERMISSIONS } from "@/lib/permissions/constants";
+import { CommandMenuButton } from "@/components/admin/command-menu-button";
 import {
   Activity,
   AlertTriangle,
@@ -26,7 +27,6 @@ import {
   Server,
   ShieldCheck,
   Users,
-  Zap,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -74,7 +74,10 @@ function ActionCard({
 }
 
 export default async function AdminDashboardPage() {
-  const context = (await getAuthorizedMember())!;
+  const context = await getAuthorizedMember();
+  if (!context) {
+    return null;
+  }
   const [
     metrics,
     allPosts,
@@ -227,23 +230,7 @@ export default async function AdminDashboardPage() {
               Common operations, optimized for keyboard, desktop, and touch.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              window.dispatchEvent(
-                new KeyboardEvent("keydown", {
-                  key: "k",
-                  metaKey: true,
-                  bubbles: true,
-                }),
-              );
-            }}
-            className="hidden items-center gap-1.5 rounded-md border border-zinc-800 px-2.5 py-1.5 font-mono text-[10px] text-zinc-500 hover:bg-zinc-900 hover:text-zinc-300 sm:inline-flex"
-          >
-            <Zap className="h-3 w-3" />
-            Command menu
-            <kbd className="rounded border border-zinc-800 bg-zinc-950 px-1 text-[9px]">⌘K</kbd>
-          </button>
+          <CommandMenuButton />
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

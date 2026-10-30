@@ -6,7 +6,8 @@ import { Users, ShieldCheck, ExternalLink, Award, Plus, CheckCircle2 } from "luc
 export const dynamic = "force-dynamic";
 
 export default async function AdminTeamPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const faculty = teamMembers.filter((m) => m.category === "faculty");
   const executive = teamMembers.filter((m) => m.category === "executive");

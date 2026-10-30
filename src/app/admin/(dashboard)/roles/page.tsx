@@ -5,7 +5,8 @@ import { Shield, Key, CheckCircle2, Lock, Layers } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminRolesPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const permissionList = Object.entries(PERMISSIONS);
   const permissionCategories: Record<string, string[]> = {};

@@ -4,7 +4,8 @@ import { ArticleForm } from "@/components/admin/article-form";
 export const dynamic = "force-dynamic";
 
 export default async function NewArticlePage() {
-  const context = (await getAuthorizedMember())!;
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   return (
     <div className="space-y-6">

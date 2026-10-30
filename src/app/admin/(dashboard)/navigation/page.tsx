@@ -6,7 +6,8 @@ import { Compass, ExternalLink, CheckCircle2, Globe, Layers } from "lucide-react
 export const dynamic = "force-dynamic";
 
 export default async function AdminNavigationPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   return (
     <div className="space-y-8 font-mono">

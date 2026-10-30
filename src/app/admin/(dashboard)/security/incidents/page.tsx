@@ -5,7 +5,8 @@ import { Lock } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminSecurityIncidentsPage() {
-  const context = (await getAuthorizedMember())!;
+  const context = await getAuthorizedMember();
+  if (!context) return null;
   const isSuperAdmin =
     context.role.hierarchyLevel === 0 || context.role.key === "SUPER_ADMIN";
 

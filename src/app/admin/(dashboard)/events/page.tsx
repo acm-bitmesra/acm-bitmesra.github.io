@@ -6,7 +6,8 @@ import { Calendar } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminEventsPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
   const events = await getAllChapterEvents();
 
   return (

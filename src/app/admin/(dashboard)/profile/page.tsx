@@ -13,7 +13,8 @@ import Link from "next/link";
 export const dynamic = "force-dynamic";
 
 export default async function AdminProfilePage() {
-  const context = (await getAuthorizedMember())!;
+  const context = await getAuthorizedMember();
+  if (!context) return null;
   const isSuperAdmin =
     context.role.hierarchyLevel === 0 || context.role.key === "SUPER_ADMIN";
 

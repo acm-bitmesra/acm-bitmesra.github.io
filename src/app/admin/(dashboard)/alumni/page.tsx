@@ -6,7 +6,8 @@ import { GraduationCap, ExternalLink, Award, CheckCircle2, HeartHandshake } from
 export const dynamic = "force-dynamic";
 
 export default async function AdminAlumniPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   return (
     <div className="space-y-8 font-mono">

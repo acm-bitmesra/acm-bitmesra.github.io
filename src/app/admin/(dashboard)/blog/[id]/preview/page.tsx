@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getAuthorizedMember } from "@/lib/auth/session";
 import { getAdminPostById } from "@/db/queries/admin-blog";
 import { MarkdownRenderer } from "@/components/blog/markdown-renderer";
 import { formatDate } from "@/lib/date";
@@ -21,6 +22,9 @@ interface PreviewArticlePageProps {
 }
 
 export default async function PreviewArticlePage({ params }: PreviewArticlePageProps) {
+  const context = await getAuthorizedMember();
+  if (!context) return null;
+
   const { id } = await params;
   const post = await getAdminPostById(id);
 

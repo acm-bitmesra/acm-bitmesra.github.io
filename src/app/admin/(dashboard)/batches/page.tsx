@@ -1,3 +1,4 @@
+import { getAuthorizedMember } from "@/lib/auth/session";
 import { getAllAcademicBatches } from "@/db/queries/students";
 import { BatchManager } from "./batch-manager";
 
@@ -5,7 +6,12 @@ export const metadata = {
   title: "Academic Batches | ACM BIT Mesra Command Center",
 };
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminBatchesPage() {
+  const context = await getAuthorizedMember();
+  if (!context) return null;
+
   const batches = await getAllAcademicBatches();
 
   return (

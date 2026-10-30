@@ -9,3 +9,4 @@ export * from "./gallery";
 export * from "./governance";
 export * from "./students";
 export * from "./event-registrations";
+export * from "./cyber-warrior";

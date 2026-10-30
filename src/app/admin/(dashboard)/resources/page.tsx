@@ -6,7 +6,8 @@ import { BookOpen } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminResourcesPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
   const resources = await getAllChapterResources();
 
   return (

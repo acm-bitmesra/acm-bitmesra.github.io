@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getAuthorizedMember } from "@/lib/auth/session";
 import { getAdminPosts } from "@/db/queries/admin-blog";
 import { formatDate } from "@/lib/date";
 import { BlogPostStatus } from "@/db/schema";
@@ -23,6 +24,9 @@ interface AdminBlogPageProps {
 }
 
 export default async function AdminBlogPage({ searchParams }: AdminBlogPageProps) {
+  const context = await getAuthorizedMember();
+  if (!context) return null;
+
   const resolvedParams = await searchParams;
   const rawStatus = resolvedParams.status?.toUpperCase() as BlogPostStatus | "ALL" | undefined;
 

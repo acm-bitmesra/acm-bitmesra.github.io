@@ -6,7 +6,8 @@ import { Bell } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminAnnouncementsPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
   const announcements = await getAllChapterAnnouncements();
 
   return (

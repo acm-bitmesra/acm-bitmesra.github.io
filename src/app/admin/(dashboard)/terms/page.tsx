@@ -6,7 +6,8 @@ import { History, Clock, Award, KeyRound } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminTermsPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const transitionChecklist = [
     { title: "Cloudflare Workers & DNS Transfer", status: "VERIFIED", notes: "Primary domain and production worker edge keys maintained under acm@bitmesra.ac.in" },

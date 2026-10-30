@@ -22,7 +22,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminContentPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const [posts, events, resources, gallery, sponsors, media] =
     await Promise.all([

@@ -108,6 +108,11 @@ export const PERMISSIONS = {
   // Announcements & Banners
   ANNOUNCEMENTS_MANAGE: "announcements:manage",
 
+  // Cyber Warrior 360 Assessment & Proctoring
+  CYBER_WARRIOR_VIEW: "cyber_warrior:view",
+  CYBER_WARRIOR_MANAGE: "cyber_warrior:manage",
+  CYBER_WARRIOR_GRADE: "cyber_warrior:grade",
+
   // Audit, Security & Telemetry
   AUDIT_VIEW: "audit:view",
   AUDIT_EXPORT: "audit:export",

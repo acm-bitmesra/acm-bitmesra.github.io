@@ -13,7 +13,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminContentHealthPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const report = await getContentHealthReport();
 

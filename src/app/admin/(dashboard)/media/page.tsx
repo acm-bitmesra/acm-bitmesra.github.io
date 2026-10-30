@@ -6,7 +6,8 @@ import { Image as ImageIcon, HardDrive } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export default async function AdminMediaPage() {
-  await getAuthorizedMember();
+  const context = await getAuthorizedMember();
+  if (!context) return null;
 
   const dbMedia = await getAllChapterMedia();
 
