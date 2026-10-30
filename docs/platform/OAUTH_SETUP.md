@@ -15,10 +15,10 @@
    - Name: `ACM BIT Mesra Web Client`
    - **Authorized JavaScript origins**:
      - `http://localhost:3000`
-     - `https://acmbitm.campsy.app`
+     - `https://acmbitm.vercel.app`
    - **Authorized redirect URIs**:
      - `http://localhost:3000/api/auth/callback/google`
-     - `https://acmbitm.campsy.app/api/auth/callback/google`
+     - `https://acmbitm.vercel.app/api/auth/callback/google`
 5. Copy `Client ID` to `GOOGLE_CLIENT_ID` and `Client Secret` to `GOOGLE_CLIENT_SECRET`.
 
 ---
@@ -31,11 +31,11 @@
 1. Open [GitHub Developer Settings](https://github.com/settings/developers).
 2. Click **New OAuth App**:
    - Application name: `ACM BIT Mesra Developer Portal`
-   - Homepage URL: `https://acmbitm.campsy.app`
+   - Homepage URL: `https://acmbitm.vercel.app`
    - Application description: `Developer verification and contribution evaluation for ACM BIT Mesra students.`
    - **Authorization callback URL**:
      - Development: `http://localhost:3000/api/integrations/github/callback`
-     - Production: `https://acmbitm.campsy.app/api/integrations/github/callback`
+     - Production: `https://acmbitm.vercel.app/api/integrations/github/callback`
 3. Click **Register application**.
 4. Generate a **Client Secret**.
 5. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in your environment or Cloudflare Worker secrets.

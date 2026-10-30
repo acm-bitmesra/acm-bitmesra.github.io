@@ -25,7 +25,7 @@ const envSchema = z.object({
   BETTER_AUTH_URL: z
     .string()
     .url("BETTER_AUTH_URL must be a valid URL")
-    .default("https://acmbitm.campsy.app"),
+    .default("https://acmbitm.vercel.app"),
 
   GOOGLE_CLIENT_ID: z.string().optional().default(""),
   GOOGLE_CLIENT_SECRET: z.string().optional().default(""),
@@ -43,12 +43,12 @@ const envSchema = z.object({
   GITHUB_REDIRECT_URI: z
     .string()
     .optional()
-    .default("https://acmbitm.campsy.app/api/integrations/github/callback"),
+    .default("https://acmbitm.vercel.app/api/integrations/github/callback"),
 
   PUBLIC_SITE_URL: z
     .string()
     .url("PUBLIC_SITE_URL must be a valid URL")
-    .default("https://acmbitm.campsy.app"),
+    .default("https://acmbitm.vercel.app"),
 
   NODE_ENV: z
     .enum(["development", "production", "test"])
@@ -61,7 +61,7 @@ function parseEnv(): ServerEnv {
   const result = envSchema.safeParse({
     DATABASE_URL: process.env.DATABASE_URL,
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
-    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || (process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://acmbitm.campsy.app"),
+    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || (process.env.NODE_ENV === "development" ? "http://localhost:3000" : "https://acmbitm.vercel.app"),
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     ADMIN_EMAIL_ALLOWLIST: process.env.ADMIN_EMAIL_ALLOWLIST,

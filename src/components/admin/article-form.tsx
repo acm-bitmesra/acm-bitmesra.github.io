@@ -250,7 +250,7 @@ export function ArticleForm({
       setStatus("PUBLISHED");
       setFeedback({
         type: "success",
-        message: "Article published live to acmbitm.campsy.app/blog!",
+        message: "Article published live to acmbitm.vercel.app/blog!",
       });
       router.refresh();
     } catch (err: unknown) {

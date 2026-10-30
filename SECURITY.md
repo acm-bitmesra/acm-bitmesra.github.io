@@ -3,7 +3,7 @@
 ACM Student Chapter, Birla Institute of Technology, Mesra  
 Platform: **ACM BIT Mesra Command Center & Official Portal**  
 Repository: `https://github.com/acm-bitmesra/acm-bitmesra.github.io`  
-Canonical Deployment: `https://acmbitm.campsy.app`
+Canonical Deployment: `https://acmbitm.vercel.app`
 
 ---
 

@@ -190,7 +190,7 @@ export function BlogWriterClient({ initialBlog, profileSlug }: BlogWriterClientP
         {/* Slug Preview */}
         <div className="flex items-center gap-2 text-xs text-muted-foreground font-mono pt-1 border-t border-border/60">
           <span className="shrink-0 text-[11px] text-muted-foreground/70">
-            acmbitm.campsy.app/u/{profileSlug || "your-profile"}/blog/
+            acmbitm.vercel.app/u/{profileSlug || "your-profile"}/blog/
           </span>
           <input
             type="text"

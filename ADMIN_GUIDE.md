@@ -2,7 +2,7 @@
 
 Official Operations & Editorial Handbook for Chapter Administrators  
 Organization: **ACM Student's Chapter, BIT Mesra**  
-Platform: `https://acmbitm.campsy.app/admin`  
+Platform: `https://acmbitm.vercel.app/admin`  
 Repository: `https://github.com/acm-bitmesra/acm-bitmesra.github.io`
 
 ---
@@ -42,7 +42,7 @@ The ACM BIT Mesra Command Center operates on a **Zero-Trust Role-Based Access Co
 
 ## 2. Logging In & Identity Verification
 
-1. Navigate to `https://acmbitm.campsy.app/admin/login`.
+1. Navigate to `https://acmbitm.vercel.app/admin/login`.
 2. Click **"Continue with Google"**.
 3. Select your official university Google account (`@bitmesra.ac.in`).
 4. The server validates your identity against the `ADMIN_EMAIL_ALLOWLIST` and the `chapter_members` PostgreSQL registry.

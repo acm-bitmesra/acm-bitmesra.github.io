@@ -1,10 +1,45 @@
-# Cloudflare Workers Deployment Guide — ACM BIT Mesra
+# Deployment Guide — ACM BIT Mesra
 
-Complete instructions for building, deploying, and managing the official ACM BIT Mesra website on **Cloudflare Workers** with the custom domain `acmbitm.campsy.app`.
+Complete instructions for building, deploying, and managing the official ACM BIT Mesra website on **Vercel** (`https://acmbitm.vercel.app`) and **Cloudflare Workers**.
 
 ---
 
-## 1. Prerequisites
+## 1. Vercel Deployment (Recommended / Primary)
+
+The platform is natively optimized for **Vercel** with full support for Next.js App Router dynamic routes, server actions, Better Auth, and Neon Serverless PostgreSQL.
+
+### Production Domain:
+**`https://acmbitm.vercel.app`**
+
+### Vercel CLI Deployment Workflow:
+
+1. **Link to Vercel Project:**
+   ```bash
+   vercel link
+   ```
+
+2. **Configure Environment Variables:**
+   Ensure environment variables (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `PUBLIC_SITE_URL`, etc.) are configured in the Vercel dashboard or via CLI:
+   ```bash
+   vercel env add DATABASE_URL production,preview,development
+   vercel env add BETTER_AUTH_SECRET production,preview,development
+   vercel env add BETTER_AUTH_URL production,preview,development
+   vercel env add PUBLIC_SITE_URL production,preview,development
+   ```
+
+3. **Deploy Preview:**
+   ```bash
+   vercel
+   ```
+
+4. **Deploy Production:**
+   ```bash
+   vercel --prod
+   ```
+
+---
+
+## 2. Cloudflare Workers Deployment
 
 Before deploying, ensure you have:
 1. **Cloudflare Account:** Access to the Cloudflare dashboard containing the domain `campsy.app` or permissions to manage Workers.

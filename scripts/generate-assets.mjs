@@ -218,7 +218,7 @@ async function generateAll() {
     <!-- Bottom Bar -->
     <line x1="80" y1="540" x2="1120" y2="540" stroke="#1e293b" stroke-width="1"/>
     <text x="80" y="575" font-family="monospace" font-size="14" font-weight="600" fill="#38bdf8">
-      https://acmbitm.campsy.app
+      https://acmbitm.vercel.app
     </text>
     <text x="1120" y="575" text-anchor="end" font-family="monospace" font-size="13" fill="#64748b">
       Association for Computing Machinery • Est. 2008
@@ -324,7 +324,7 @@ async function generateAll() {
     <!-- Bottom Bar -->
     <line x1="80" y1="540" x2="1120" y2="540" stroke="#2a2238" stroke-width="1"/>
     <text x="80" y="575" font-family="monospace" font-size="14" font-weight="600" fill="#ff7a59">
-      https://acmbitm.campsy.app/events/hacktoberfest-2026
+      https://acmbitm.vercel.app/events/hacktoberfest-2026
     </text>
     <text x="1120" y="575" text-anchor="end" font-family="monospace" font-size="13" fill="#94a3b8">
       Independent Community Challenge • ACM BIT Mesra

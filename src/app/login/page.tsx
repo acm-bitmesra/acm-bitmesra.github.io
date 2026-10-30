@@ -58,7 +58,7 @@ function LoginContent() {
           className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>acmbitm.campsy.app</span>
+          <span>acmbitm.vercel.app</span>
         </Link>
         <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground uppercase tracking-widest">
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />

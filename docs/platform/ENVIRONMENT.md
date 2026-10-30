@@ -8,13 +8,13 @@
 | :--- | :---: | :---: | :--- | :--- |
 | `DATABASE_URL` | **Required** | Secret | Neon PostgreSQL connection string (pooled) | `wrangler secret put DATABASE_URL` |
 | `BETTER_AUTH_SECRET` | **Required** | Secret | High-entropy session signing secret (min. 32 chars) | `wrangler secret put BETTER_AUTH_SECRET` |
-| `BETTER_AUTH_URL` | **Required** | Public | Canonical platform origin URL (`https://acmbitm.campsy.app`) | Configured in wrangler / env |
+| `BETTER_AUTH_URL` | **Required** | Public | Canonical platform origin URL (`https://acmbitm.vercel.app`) | Configured in wrangler / env |
 | `PUBLIC_SITE_URL` | **Required** | Public | Public origin for OpenGraph, sitemaps, and metadata | Configured in wrangler / env |
 | `GOOGLE_CLIENT_ID` | **Required** | Public | Google OAuth Client ID for `@bitmesra.ac.in` sign-in | Cloud Console Credentials |
 | `GOOGLE_CLIENT_SECRET` | **Required** | Secret | Google OAuth Client Secret | `wrangler secret put GOOGLE_CLIENT_SECRET` |
 | `GITHUB_CLIENT_ID` | **Optional** | Public | GitHub OAuth Client ID for developer account linking | GitHub Developer Settings |
 | `GITHUB_CLIENT_SECRET` | **Optional** | Secret | GitHub OAuth Client Secret | `wrangler secret put GITHUB_CLIENT_SECRET` |
-| `GITHUB_REDIRECT_URI` | **Optional** | Public | Callback URI for GitHub account linking | `https://acmbitm.campsy.app/api/integrations/github/callback` |
+| `GITHUB_REDIRECT_URI` | **Optional** | Public | Callback URI for GitHub account linking | `https://acmbitm.vercel.app/api/integrations/github/callback` |
 | `ADMIN_EMAIL_ALLOWLIST`| **Required** | Secret | Comma-separated allowlist of bootstrap super-admins | `wrangler secret put ADMIN_EMAIL_ALLOWLIST` |
 | `ALLOWED_STUDENT_EMAIL_DOMAIN` | **Default** | Public | Exact allowed university domain (default: `bitmesra.ac.in`) | Configured in env |
 | `OAUTH_TOKEN_ENCRYPTION_KEY` | **Optional** | Secret | 256-bit AES encryption key for token storage at rest | `wrangler secret put OAUTH_TOKEN_ENCRYPTION_KEY` |

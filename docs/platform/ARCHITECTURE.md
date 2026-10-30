@@ -115,4 +115,4 @@ erDiagram
 - **Host**: Cloudflare Workers with OpenNext (`opennextjs-cloudflare`).
 - **Dynamic Routing**: Server-rendered API routes and Admin console execute in the Cloudflare V8 worker sandbox with `nodejs_compat`.
 - **Static Assets**: Exported Next.js client bundles, images, and fonts are served via Cloudflare Workers Assets.
-- **Custom Domain**: Bound to `acmbitm.campsy.app` via Cloudflare Custom Domains.
+- **Custom Domain**: Bound to `acmbitm.vercel.app`.

@@ -19,7 +19,7 @@ function assert(condition, message) {
 async function runTests() {
   const clientId = process.env.GITHUB_CLIENT_ID;
   const clientSecret = process.env.GITHUB_CLIENT_SECRET;
-  const redirectUri = process.env.GITHUB_REDIRECT_URI || "https://acmbitm.campsy.app/api/integrations/github/callback";
+  const redirectUri = process.env.GITHUB_REDIRECT_URI || "https://acmbitm.vercel.app/api/integrations/github/callback";
 
   // Test 1: Secrets configured
   console.log("1. Checking Environment Variables...");

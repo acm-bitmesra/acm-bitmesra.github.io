@@ -1,7 +1,7 @@
 # ACM BIT Mesra Student Developer Platform — Master Implementation Plan
 
 Target Repository: `https://github.com/acm-bitmesra/acm-bitmesra.github.io`  
-Production Target: `https://acmbitm.campsy.app/`  
+Production Target: `https://acmbitm.vercel.app/`  
 Status: **In Progress**  
 Branch: `feat/student-developer-platform`
 
@@ -98,4 +98,4 @@ flowchart TD
 - [ ] Run production validation (`node scripts/validate-production.mjs`).
 - [ ] Run auth and security test suites.
 - [ ] Build Cloudflare Worker bundle with OpenNext.
-- [ ] Deploy and verify live operation on `https://acmbitm.campsy.app`.
+- [ ] Deploy and verify live operation on `https://acmbitm.vercel.app`.

@@ -28,7 +28,7 @@ async function runDiagnostics() {
   console.log("1. Validating Required Environment Variables...");
   assert(Boolean(dbUrl), "DATABASE_URL is defined");
   assert(Boolean(authSecret && authSecret.length >= 16), "BETTER_AUTH_SECRET is set and >= 16 chars");
-  assert(authUrl === "https://acmbitm.campsy.app", `BETTER_AUTH_URL is ${authUrl}`);
+  assert(authUrl === "https://acmbitm.vercel.app", `BETTER_AUTH_URL is ${authUrl}`);
   assert(Boolean(googleClientId), "GOOGLE_CLIENT_ID is defined");
   assert(Boolean(googleClientSecret), "GOOGLE_CLIENT_SECRET is defined");
 
@@ -71,11 +71,11 @@ async function runDiagnostics() {
   // 3. Live Production Endpoint Test
   console.log("\n3. Testing Live Production Better Auth Social Sign-In Endpoint...");
   try {
-    const res = await fetch("https://acmbitm.campsy.app/api/auth/sign-in/social", {
+    const res = await fetch("https://acmbitm.vercel.app/api/auth/sign-in/social", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Origin: "https://acmbitm.campsy.app",
+        Origin: "https://acmbitm.vercel.app",
       },
       body: JSON.stringify({
         provider: "google",
@@ -88,7 +88,7 @@ async function runDiagnostics() {
     assert(Boolean(data?.url), "Endpoint returned Google OAuth authorization URL");
     assert(data.url.includes("accounts.google.com/o/oauth2/v2/auth"), "URL is valid Google OAuth entrypoint");
     assert(data.url.includes("client_id="), "Google Client ID is embedded in auth URL");
-    assert(data.url.includes("redirect_uri=https%3A%2F%2Facmbitm.campsy.app%2Fapi%2Fauth%2Fcallback%2Fgoogle"), "OAuth redirect URI matches production domain");
+    assert(data.url.includes("redirect_uri=https%3A%2F%2Facmbitm.vercel.app%2Fapi%2Fauth%2Fcallback%2Fgoogle"), "OAuth redirect URI matches production domain");
   } catch (err) {
     assert(false, `Production endpoint test failed: ${err.message}`);
   }

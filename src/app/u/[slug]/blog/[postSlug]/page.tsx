@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
       title,
       description,
       type: "article",
-      url: `https://acmbitm.campsy.app/u/${profile.slug}/blog/${post.slug}`,
+      url: `https://acmbitm.vercel.app/u/${profile.slug}/blog/${post.slug}`,
       siteName: "ACM BIT Mesra Student Platform",
       authors: [authorName],
       images: profile.user.image ? [{ url: profile.user.image }] : undefined,

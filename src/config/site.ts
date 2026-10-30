@@ -10,7 +10,7 @@ export const siteConfig = {
   tagline: "Build. Compete. Create.",
   description:
     "Official student chapter of the Association for Computing Machinery at Birla Institute of Technology, Mesra. Empowering computing, algorithmic problem solving, software engineering, and open source collaboration.",
-  url: "https://acmbitm.campsy.app",
+  url: "https://acmbitm.vercel.app",
   altUrl: "https://acm-bitmesra.github.io",
   location: {
     campus: "Birla Institute of Technology, Mesra",

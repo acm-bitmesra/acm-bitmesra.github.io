@@ -39,7 +39,7 @@ function UnauthorizedContent() {
           className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>acmbitm.campsy.app</span>
+          <span>acmbitm.vercel.app</span>
         </Link>
         <span className="font-mono text-[11px] text-red-500 uppercase tracking-widest flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-red-500" />

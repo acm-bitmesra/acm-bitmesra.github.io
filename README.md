@@ -1,16 +1,16 @@
 # ACM BIT MESRA OFFICIAL WEBSITE
 
-[![Production Deployment](https://img.shields.io/badge/Production-Live-success?style=flat-square&logo=cloudflare)](https://acmbitm.campsy.app)
+[![Production Deployment](https://img.shields.io/badge/Production-Live-success?style=flat-square&logo=vercel)](https://acmbitm.vercel.app)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15.1.7-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-OpenNext-F38020?style=flat-square&logo=cloudflare)](https://workers.cloudflare.com)
+[![Vercel](https://img.shields.io/badge/Deployment-Vercel-black?style=flat-square&logo=vercel)](https://acmbitm.vercel.app)
 [![Neon Postgres](https://img.shields.io/badge/Neon-PostgreSQL-00E599?style=flat-square&logo=postgresql)](https://neon.tech)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 Official digital platform, engineering editorial, and institutional knowledge archive for the **ACM Student Chapter, Birla Institute of Technology, Mesra** (Ranchi, Jharkhand, India).
 
-- **Live URL:** [https://acmbitm.campsy.app](https://acmbitm.campsy.app)
+- **Live URL:** [https://acmbitm.vercel.app](https://acmbitm.vercel.app)
 - **Alternate Mirror:** [https://acm-bitmesra.github.io](https://acm-bitmesra.github.io)
 - **Institution:** Department of Computer Science & Engineering, BIT Mesra
 
@@ -23,7 +23,7 @@ ACM BIT Mesra empowers undergraduate and postgraduate students through algorithm
 1. **Chapter Information & Discovery:**
    - **Hero & Identity:** Core ethos (*Build. Compete. Ship.*), institutional affiliations, and chapter history.
    - **Focus Areas:** Deep dives into Competitive Programming, Systems & Web Engineering, Applied AI / Research, and Developer Community.
-   - **Executive Team:** Verified leadership directory, faculty sponsor ([Dr. Sumit Srivastava](https://acmbitm.campsy.app/team/dr-sumit-srivastava)), and domain coordinators.
+   - **Executive Team:** Verified leadership directory, faculty sponsor ([Dr. Sumit Srivastava](https://acmbitm.vercel.app/team/dr-sumit-srivastava)), and domain coordinators.
 
 2. **Events & Hackathons Hub:**
    - **Hacktoberfest 2026:** Flagship celebration of open source and open-weight AI experimentation.
@@ -54,8 +54,8 @@ ACM BIT Mesra empowers undergraduate and postgraduate students through algorithm
 | **Icons & Media** | [Lucide React](https://lucide.dev) + Custom SVG Vectors |
 | **Database & ORM** | [Neon Serverless PostgreSQL](https://neon.tech) + [Drizzle ORM](https://orm.drizzle.team) |
 | **Authentication** | [Better-Auth](https://better-auth.com) |
-| **Edge Deployment** | [Cloudflare Workers](https://workers.cloudflare.com) via [@opennextjs/cloudflare](https://opennext.js.org/cloudflare) |
-| **Domain** | `acmbitm.campsy.app` (Cloudflare Custom Domain) |
+| **Deployment** | [Vercel](https://vercel.com) |
+| **Domain** | `acmbitm.vercel.app` (Vercel Production Domain) |
 
 ---
 
@@ -258,7 +258,7 @@ The organization should prefer primary institutional and chapter-maintained sour
 
 ## Official Links
 
-- 🌐 **Website:** https://acmbitm.campsy.app
+- 🌐 **Website:** https://acmbitm.vercel.app
 - 💻 **GitHub Organization:** https://github.com/acm-bitmesra
 - 💼 **LinkedIn:** https://www.linkedin.com/company/acmbitm/
 - 📸 **Instagram:** https://www.instagram.com/acmbitm

@@ -105,7 +105,7 @@ export default async function DashboardOverviewPage() {
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted shadow-sm"
               >
                 <Globe className="h-4 w-4 text-primary" />
-                <span>acmbitm.campsy.app/u/{profile.slug}</span>
+                <span>acmbitm.vercel.app/u/{profile.slug}</span>
                 <ExternalLink className="h-3 w-3 text-muted-foreground" />
               </Link>
             ) : (

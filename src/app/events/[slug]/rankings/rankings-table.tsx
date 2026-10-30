@@ -236,7 +236,7 @@ export function RankingsTable({
                               href={`/u/${s.slug}`}
                               className="font-mono text-[10px] text-muted-foreground hover:text-foreground block truncate"
                             >
-                              acmbitm.campsy.app/u/{s.slug}
+                              acmbitm.vercel.app/u/{s.slug}
                             </Link>
                           )}
                         </div>

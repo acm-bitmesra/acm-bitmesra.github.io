@@ -403,7 +403,7 @@ export function ProfileEditor({
               <div className="mt-4">
                 <div className="flex items-center rounded-lg border border-border bg-background focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
                   <span className="pl-3 pr-1 font-mono text-xs text-muted-foreground select-none">
-                    acmbitm.campsy.app/u/
+                    acmbitm.vercel.app/u/
                   </span>
                   <input
                     type="text"

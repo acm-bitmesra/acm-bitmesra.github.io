@@ -6,7 +6,7 @@
 
 - Framework: Next.js 15 App Router
 - Target Runtime: Cloudflare Workers with `nodejs_compat` via `@opennextjs/cloudflare`
-- Custom Domain: `acmbitm.campsy.app`
+- Production Domain: `acmbitm.vercel.app`
 
 ---
 
