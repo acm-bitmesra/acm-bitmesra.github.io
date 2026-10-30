@@ -10,7 +10,8 @@
 
 Official digital platform, engineering editorial, and institutional knowledge archive for the **ACM Student Chapter, Birla Institute of Technology, Mesra** (Ranchi, Jharkhand, India).
 
-- **Live URL:** [https://acmbitm.vercel.app](https://acmbitm.vercel.app)
+- **Live URL:** [https://acm.bitmesra.ac.in](https://acm.bitmesra.ac.in) (Vercel deployment: [https://acmbitm.vercel.app](https://acmbitm.vercel.app))
+- **Production Assessment Platform:** [https://acm.bitmesra.ac.in/cyber-warrior-360](https://acm.bitmesra.ac.in/cyber-warrior-360)
 - **Alternate Mirror:** [https://acm-bitmesra.github.io](https://acm-bitmesra.github.io)
 - **Institution:** Department of Computer Science & Engineering, BIT Mesra
 
@@ -258,7 +259,7 @@ The organization should prefer primary institutional and chapter-maintained sour
 
 ## Official Links
 
-- 🌐 **Website:** https://acmbitm.vercel.app
+- 🌐 **Website:** https://acm.bitmesra.ac.in (Mirror: https://acmbitm.vercel.app)
 - 💻 **GitHub Organization:** https://github.com/acm-bitmesra
 - 💼 **LinkedIn:** https://www.linkedin.com/company/acmbitm/
 - 📸 **Instagram:** https://www.instagram.com/acmbitm

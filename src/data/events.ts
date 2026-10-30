@@ -427,27 +427,213 @@ export const events: Event[] = [
   },
   {
     slug: "cybersecurity-workshop-2026",
-    title: "Cybersecurity Workshop",
+    title: "Cyber Smart and Cyber Safe 2026",
+    tagline: "An ACM BIT Mesra Cybersecurity Awareness & Ethical Hacking Initiative",
+    theme: "Under NEP 2020 | Associated with NCC BIT Mesra / NCC Bratalian",
     shortDescription:
-      "Upcoming hands-on workshop on cybersecurity fundamentals. Date, venue, speakers, and registration details will be announced soon.",
+      "A comprehensive cybersecurity awareness and hands-on technical training initiative empowering BIT Mesra students with practical Linux, networking, Nmap, Wireshark, ethical hacking, and guided security challenges.",
     description:
-      "ACM BIT Mesra is organizing an upcoming hands-on cybersecurity workshop for students who want to understand how systems are attacked and, more importantly, how to defend them.\n\nThe date, venue, speakers, session plan, and registration details will be announced on this event page.",
-    category: "Workshop",
+      "Cyber Smart and Cyber Safe is a cybersecurity awareness and hands-on technical training initiative associated with the ACM Student Chapter, Birla Institute of Technology, Mesra.\n\nIts purpose is to help students become informed, responsible, and technically capable digital citizens who can understand cyber threats, protect themselves online, and explore cybersecurity and ethical hacking in controlled learning environments.\n\nThe initiative combines cybersecurity awareness, practical Linux and networking skills, ethical hacking fundamentals, web security, guided security challenges, and the Cyber Warrior 360 online assessment.",
+    category: "Cybersecurity / Ethical Hacking / Workshop",
     status: "upcoming",
-    date: "2026-11-30",
-    dateTba: true,
-    time: "To Be Announced",
-    location: "To Be Announced",
-    organizers: ["ACM BIT Mesra"],
-    registrationOpen: false,
-    registrationStatusText: "Registration Opening Soon",
+    date: "2026-10-27",
+    endDate: "2026-10-31",
+    dateTba: false,
+    time: "6:00 PM – 9:00 PM IST (Evening Hybrid Sessions)",
+    location: "Seminar Hall 2 & Lab 3, Department of CSE, BIT Mesra / Online Guided Labs",
+    organizers: [
+      "ACM Student Chapter, BIT Mesra",
+      "ACM CyberSec Wing",
+      "NCC BIT Mesra / NCC Bratalian",
+    ],
+    isFeatured: true,
+    registrationOpen: true,
+    registrationStatusText: "Registration Open",
     registrationHelperText:
-      "Registration details for the Cybersecurity Workshop will be announced soon. Stay tuned to this page for updates.",
-    tags: ["Cybersecurity", "Security", "Workshop", "Hands-on"],
+      "Registrations are officially open for all BIT Mesra students! Free participation. Access hands-on labs, CTFs, and the Cyber Warrior 360 Examination Portal.",
+    registrationType: "external",
+    registrationUrl: "/cyber-warrior-360",
+    tags: [
+      "Cybersecurity",
+      "Ethical Hacking",
+      "NEP 2020",
+      "NCC BIT Mesra",
+      "Linux CLI",
+      "Networking",
+      "Nmap",
+      "Wireshark",
+      "Web Security",
+      "CTF",
+      "Cyber Warrior 360",
+    ],
     about: [
-      "This workshop is planned as a practical introduction to cybersecurity, focused on building a defensive mindset through hands-on learning.",
-      "All sessions are intended for learning and ethical, authorized practice only.",
-      "Full details, including the date, venue, speakers, prerequisites, and registration, will be published on this page once confirmed.",
+      "Under the broader vision of NEP 2020, the programme emphasises digital literacy, cybersecurity awareness, data privacy, responsible technology usage, and the development of technical competencies among undergraduate and postgraduate students.",
+      "The initiative aims to bridge the gap between theoretical understanding and practical application by introducing participants to cybersecurity fundamentals, the CIA triad, ethical hacking, Linux systems, computer networking, network packet analysis, and web application security.",
+      "All testing and security challenges take place strictly within designated, authorized virtualized laboratory environments. Participants learn how security weaknesses are discovered, analyzed, and responsibly mitigated in professional industry workflows.",
+      "The workshop welcomes beginners as well as students with an existing interest in technology. Special emphasis is placed on logical reasoning, ethical conduct, responsible digital citizenship, and real-world problem solving.",
+    ],
+    expectations: [
+      {
+        title: "Module 1: Cybersecurity Foundations & CIA Triad",
+        description:
+          "Confidentiality, Integrity, Availability, threat models, attack surfaces, phishing, social engineering, password security, MFA, and digital privacy hygiene.",
+      },
+      {
+        title: "Module 2: Ethical Hacking, Scope & Legal Boundaries",
+        description:
+          "Authorized vs unauthorized testing, penetration testing lifecycle, reconnaissance, vulnerability assessment, responsible disclosure, and professional ethics.",
+      },
+      {
+        title: "Module 3: Linux & Shell Fundamentals",
+        description:
+          "Linux filesystem, user & permission hierarchy (chmod, chown), process inspection (ps, top, kill), navigation, text processing (grep, awk, sed), and Bash automation scripts.",
+      },
+      {
+        title: "Module 4: Networking & Network Security",
+        description:
+          "IP addressing (IPv4/IPv6, CIDR, private/public), subnets, MAC addresses, TCP/IP vs OSI model, TCP 3-way handshake, UDP, DNS resolution, and HTTP/HTTPS communication flows.",
+      },
+      {
+        title: "Module 5: Nmap & Wireshark In-Depth",
+        description:
+          "Network discovery, host scanning (-sn, -sV, -p), interpreting scan outputs, packet capture, Wireshark display filters (ip.addr, tcp.port, http), and identifying protocol anomalies.",
+      },
+      {
+        title: "Module 6: Web Security & Virtual Machines",
+        description:
+          "Client-server architecture, HTTP headers/cookies, browser DevTools, SQL injection fundamentals, XSS, access control, VirtualBox host-only/NAT isolation, and VM snapshotting.",
+      },
+      {
+        title: "Module 7: CTFs & Guided Security Laboratories",
+        description:
+          "Practical challenges on OverTheWire Bandit, picoCTF, OWASP Juice Shop, PortSwigger Web Security Academy, and the Cyber Warrior 360 assessment.",
+      },
+    ],
+    timelineItems: [
+      {
+        date: "27 October 2026 — 6:00 PM",
+        title: "Opening / Inauguration",
+        status: "Confirmed",
+        description: "Introduction, roadmap, goals, ethical guidelines, and overview of the CyberSec initiative under NEP 2020.",
+      },
+      {
+        date: "28 October 2026 — 6:00 PM to 9:00 PM",
+        title: "Day 1: Cybersecurity Foundations, Ethics & Linux",
+        status: "Confirmed",
+        description: "Venue: Seminar Hall 2, BIT Mesra. CIA Triad, threat models, Linux terminal essentials, permissions, and shell scripting.",
+      },
+      {
+        date: "29 October 2026 — 6:00 PM to 9:00 PM",
+        title: "Day 2: Networking, HTTP, Cryptography & Password Security",
+        status: "Confirmed",
+        description: "IP addressing, subnets, TCP 3-way handshake, DNS, packet capture with Wireshark, and password defenses.",
+      },
+      {
+        date: "30 October 2026 — 6:00 PM to 9:00 PM",
+        title: "Day 3: Web Security, Guided Labs & Cyber Warrior 360 Assessment",
+        status: "Confirmed",
+        description: "Online / Hybrid session. Web application security, OWASP vulnerabilities, mini-CTF, and the live Cyber Warrior 360 90-minute assessment.",
+      },
+      {
+        date: "31 October 2026 onwards",
+        title: "Post-Workshop Online Guided Practice & CTF Track",
+        status: "Confirmed",
+        description: "Self-paced OverTheWire Bandit, picoCTF exercises, project submissions, and certificate distribution.",
+      },
+    ],
+    prizes: [
+      {
+        title: "CTF Winner — First Place",
+        description: "Top individual scorer on the Day 2 & Day 3 Jeopardy CTF leaderboard.",
+        reward: "Certificate of Excellence + ACM Swag Kit",
+      },
+      {
+        title: "Runner-Up — Second Place",
+        description: "Second-highest CTF flag solver and assessment performer.",
+        reward: "Certificate of Distinction + Goodies",
+      },
+      {
+        title: "Active Contributors & Pass Candidates",
+        description: "For participants completing hands-on laboratory checkpoints and achieving passing marks in the Cyber Warrior 360 assessment.",
+        reward: "Verified Digital Participation Certificate",
+      },
+    ],
+    rules: [
+      "All testing and security scanning must take place strictly within designated, authorized virtualized laboratory environments.",
+      "Participants must respect the ACM Code of Ethics and BIT Mesra institutional computer laboratory policies.",
+      "No unauthorized access, scanning, or interception of university networks, external websites, or personal accounts.",
+      "Any discovered vulnerabilities must be documented and responsibly disclosed to the workshop mentors.",
+      "Participants should have a laptop with Wi-Fi capability for hands-on sessions.",
+    ],
+    exploreLinks: [
+      {
+        title: "Cyber Warrior 360 — Online Assessment Portal",
+        description: "Access the official 90-minute proctored examination, evaluate your cybersecurity reasoning, and earn chapter certification.",
+        url: "/cyber-warrior-360",
+        label: "Enter Examination Portal",
+      },
+      {
+        title: "Cyber Smart & Safe Learning Course Material",
+        description: "Explore the companion interactive cybersecurity course website with detailed lecture slides and learning modules.",
+        url: "https://acm-bitmesra-cybersecurity.surge.sh/",
+        label: "Open Course Website",
+      },
+      {
+        title: "OverTheWire: Bandit Linux Wargame",
+        description: "Hands-on command-line Linux wargame designed for beginners to master terminal navigation and security concepts.",
+        url: "https://overthewire.org/wargames/bandit/",
+        label: "Play Bandit",
+      },
+      {
+        title: "picoCTF Cybersecurity Platform",
+        description: "Carnegie Mellon University's beginner-friendly capture-the-flag platform with guided security challenges.",
+        url: "https://picoctf.org/",
+        label: "Explore picoCTF",
+      },
+      {
+        title: "PortSwigger Web Security Academy",
+        description: "Industry-standard interactive web application security laboratories covering SQLi, XSS, and authentication flaws.",
+        url: "https://portswigger.net/web-security",
+        label: "Open Web Academy",
+      },
+      {
+        title: "OWASP Juice Shop",
+        description: "Modern insecure web application for security trainings, awareness demos, and capture-the-flag practice.",
+        url: "https://owasp.org/www-project-juice-shop/",
+        label: "OWASP Juice Shop",
+      },
+    ],
+    faqs: [
+      {
+        question: "Who is eligible to participate in the workshop and assessment?",
+        answer:
+          "All undergraduate, postgraduate, and research students enrolled at Birla Institute of Technology, Mesra (including all branches and departments) with an active university Google account (@bitmesra.ac.in) are welcome to register.",
+      },
+      {
+        question: "Is there any registration fee?",
+        answer:
+          "No. The Cyber Smart and Cyber Safe workshop and the Cyber Warrior 360 examination are completely free of charge for all BIT Mesra students, organized by the ACM Student Chapter.",
+      },
+      {
+        question: "Do I need prior ethical hacking or advanced programming experience?",
+        answer:
+          "No prior cybersecurity or hacking experience is required! The curriculum begins with everyday digital safety and common sense reasoning before gradually building into Linux commands, networking concepts, and security tools.",
+      },
+      {
+        question: "What technical equipment is needed?",
+        answer:
+          "You will need a laptop with a modern web browser and Wi-Fi capability. For hands-on tool sessions, a Linux environment, Docker, or VirtualBox VM is helpful, though conceptual exercises and browser-based labs can be performed directly.",
+      },
+      {
+        question: "How will the Cyber Warrior 360 examination be conducted?",
+        answer:
+          "The assessment is conducted online through our proctored assessment engine (/cyber-warrior-360). It features 40 balanced questions across 9 question types covering conceptual understanding, Linux, networking, Nmap, Wireshark, and security scenarios with automated and mentor evaluation.",
+      },
+      {
+        question: "Will participants receive certificates?",
+        answer:
+          "Yes. All participants who complete the hands-on lab checkpoints and achieve a passing score (>= 40%) in the Cyber Warrior 360 assessment will receive a verified digital ACM Certificate of Participation.",
+      },
     ],
   },
   {

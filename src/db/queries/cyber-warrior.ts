@@ -102,6 +102,7 @@ export async function generateBalancedQuestionSet(): Promise<string[]> {
   };
 
   const selectedIds: string[] = [];
+  const selectedSet = new Set<string>();
 
   for (const [type, count] of Object.entries(blueprintTargets)) {
     const pool = byType[type] || [];
@@ -110,6 +111,20 @@ export async function generateBalancedQuestionSet(): Promise<string[]> {
     const chosen = shuffled.slice(0, count);
     for (const q of chosen) {
       selectedIds.push(q.id);
+      selectedSet.add(q.id);
+    }
+  }
+
+  // If there's any deficit below 40, backfill from remaining unused questions
+  if (selectedIds.length < 40) {
+    const remaining = allActiveQuestions
+      .filter((q) => !selectedSet.has(q.id))
+      .sort(() => Math.random() - 0.5);
+    
+    for (const q of remaining) {
+      if (selectedIds.length >= 40) break;
+      selectedIds.push(q.id);
+      selectedSet.add(q.id);
     }
   }
 

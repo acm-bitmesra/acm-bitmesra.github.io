@@ -97,6 +97,27 @@ const COMMANDS: CommandItem[] = [
       href: "/admin/events",
     },
     {
+      id: "nav-cyber-warrior",
+      label: "Cyber Warrior 360 Command Center",
+      category: "NAVIGATION",
+      icon: ShieldAlert,
+      href: "/admin/cyber-warrior",
+    },
+    {
+      id: "nav-cw-participants",
+      label: "Cyber Warrior Live Candidates",
+      category: "NAVIGATION",
+      icon: Users,
+      href: "/admin/cyber-warrior/participants",
+    },
+    {
+      id: "nav-cw-results",
+      label: "Cyber Warrior Results & Subjective Grading",
+      category: "NAVIGATION",
+      icon: Award,
+      href: "/admin/cyber-warrior/results",
+    },
+    {
       id: "nav-team",
       label: "Manage Executive Team",
       category: "NAVIGATION",

@@ -28,6 +28,7 @@ export function AdminNavbar({ context }: AdminNavbarProps) {
     { href: "/admin", label: "Overview", icon: LayoutDashboard },
     { href: "/admin/blog", label: "Articles", icon: FileText },
     { href: "/admin/events", label: "Events", icon: Calendar },
+    { href: "/admin/cyber-warrior", label: "Cyber Warrior 360", icon: ShieldCheck },
     { href: "/admin/resources", label: "Resources", icon: BookOpen },
     { href: "/admin/announcements", label: "Announcements", icon: Bell },
   ];

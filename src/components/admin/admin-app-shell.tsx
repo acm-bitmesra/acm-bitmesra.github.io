@@ -53,6 +53,17 @@ const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
+    title: "Cyber Warrior 360",
+    items: [
+      { href: "/admin/cyber-warrior", label: "Overview", icon: ShieldAlert },
+      { href: "/admin/cyber-warrior/participants", label: "Live Candidates", icon: Users },
+      { href: "/admin/cyber-warrior/proctoring", label: "Proctoring Gallery", icon: Shield },
+      { href: "/admin/cyber-warrior/results", label: "Results & Grading", icon: Award },
+      { href: "/admin/cyber-warrior/questions", label: "Question Bank", icon: BookOpen },
+      { href: "/admin/cyber-warrior/exams", label: "Exam Settings", icon: Settings },
+    ],
+  },
+  {
     title: "People",
     items: [
       { href: "/admin/team", label: "Executive Team", icon: Users, permission: PERMISSIONS.TEAM_VIEW },
