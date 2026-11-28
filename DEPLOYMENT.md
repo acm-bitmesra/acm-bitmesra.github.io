@@ -8,8 +8,10 @@ Complete instructions for building, deploying, and managing the official ACM BIT
 
 The platform is natively optimized for **Vercel** with full support for Next.js App Router dynamic routes, server actions, Better Auth, and Neon Serverless PostgreSQL.
 
-### Production Domain:
-**`https://acmbitm.vercel.app`**
+### Official Production Domain:
+**`https://acm.bitmesra.ac.in`**
+
+Vercel fallback hostname: `https://acmbitm.vercel.app`.
 
 ### Vercel CLI Deployment Workflow:
 
@@ -42,7 +44,7 @@ The platform is natively optimized for **Vercel** with full support for Next.js 
 ## 2. Cloudflare Workers Deployment
 
 Before deploying, ensure you have:
-1. **Cloudflare Account:** Access to the Cloudflare dashboard containing the domain `campsy.app` or permissions to manage Workers.
+1. **Cloudflare Account:** Access to the Cloudflare account that manages `bitmesra.ac.in`, with `acm.bitmesra.ac.in` available as a custom domain.
 2. **Wrangler CLI:** Cloudflare's official command-line interface installed (included in `devDependencies`).
 3. **Node.js (v20+) or Bun:** Runtime environment for building Next.js static assets.
 
@@ -61,7 +63,7 @@ The deployment configuration is maintained in `wrangler.jsonc`:
   "compatibility_flags": ["nodejs_compat"],
   "routes": [
     {
-      "pattern": "acmbitm.campsy.app",
+      "pattern": "acm.bitmesra.ac.in",
       "custom_domain": true
     }
   ],
@@ -75,7 +77,7 @@ The deployment configuration is maintained in `wrangler.jsonc`:
 ```
 
 ### Key Parameters:
-- `pattern: "acmbitm.campsy.app"` with `custom_domain: true`: Cloudflare automatically creates and routes the custom domain to this worker, provisioning a managed SSL certificate.
+- `pattern: "acm.bitmesra.ac.in"` with `custom_domain: true`: Cloudflare automatically creates and routes the custom domain to this worker, provisioning a managed SSL certificate.
 - `assets.directory: "./out"`: Directs Cloudflare to serve the pre-rendered Next.js static export.
 - `html_handling: "auto-trailing-slash"`: Seamlessly resolves both `/events` and `/events/` to `/events.html` or `/events/index.html`.
 - `not_found_handling: "404-page"`: Fallback to `./out/404.html` when a resource is not found.
@@ -118,7 +120,7 @@ This generates all 38+ static HTML pages, sitemap, robots, and SVG vectors in th
 bun run cf:deploy
 ```
 
-Wrangler uploads the static assets, deploys the edge worker script (`src/worker.ts`), and configures the route `acmbitm.campsy.app`.
+Wrangler uploads the static assets, deploys the edge worker script (`src/worker.ts`), and configures the route `acm.bitmesra.ac.in`.
 
 ---
 
@@ -130,7 +132,7 @@ If configuring manually or verifying status via the web UI:
 2. Select **Compute (Workers & Pages)** → Click on **`acm-bitmesra-website`**.
 3. Navigate to **Settings** → **Domains & Routes**.
 4. Click **Add** → **Custom Domain**.
-5. Enter: `acmbitm.campsy.app`.
+5. Enter: `acm.bitmesra.ac.in`.
 6. Click **Add Custom Domain**. Cloudflare will provision DNS and generate a free edge SSL certificate.
 
 ---

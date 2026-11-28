@@ -10,7 +10,7 @@
   },
   "routes": [
     {
-      "pattern": "acmbitm.campsy.app",
+      "pattern": "acm.bitmesra.ac.in",
       "custom_domain": true
     }
   ]
